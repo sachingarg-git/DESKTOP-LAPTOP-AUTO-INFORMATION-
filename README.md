@@ -88,8 +88,8 @@ Processor: x86_64
 ============================================================
 Physical cores: 4
 Total cores: 8
-Max Frequency: 3600.00Mhz
-Current Frequency: 2800.00Mhz
+Max Frequency: 3600.00MHz
+Current Frequency: 2800.00MHz
 CPU Usage Per Core:
   Core 0: 15.2%
   Core 1: 10.5%

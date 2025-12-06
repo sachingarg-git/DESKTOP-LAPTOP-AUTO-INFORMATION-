@@ -20,7 +20,7 @@ def get_size(bytes_value, suffix="B"):
         if bytes_value < factor:
             return f"{bytes_value:.2f}{unit}{suffix}"
         bytes_value /= factor
-    return f"{bytes_value:.2f}P{suffix}"
+    return f"{bytes_value:.2f}PB"
 
 
 def print_section(title):
@@ -61,9 +61,9 @@ def get_cpu_info():
     # CPU frequencies
     cpufreq = psutil.cpu_freq()
     if cpufreq:
-        print(f"Max Frequency: {cpufreq.max:.2f}Mhz")
-        print(f"Min Frequency: {cpufreq.min:.2f}Mhz")
-        print(f"Current Frequency: {cpufreq.current:.2f}Mhz")
+        print(f"Max Frequency: {cpufreq.max:.2f}MHz")
+        print(f"Min Frequency: {cpufreq.min:.2f}MHz")
+        print(f"Current Frequency: {cpufreq.current:.2f}MHz")
     
     # CPU usage
     print(f"CPU Usage Per Core:")
@@ -129,9 +129,9 @@ def get_network_info():
         ip_address = socket.gethostbyname(hostname)
         print(f"Hostname: {hostname}")
         print(f"IP Address: {ip_address}")
-    except:
+    except (socket.gaierror, socket.error) as e:
         print(f"Hostname: {hostname}")
-        print("IP Address: Unable to retrieve")
+        print(f"IP Address: Unable to retrieve ({str(e)})")
     
     # Network interfaces
     print("\nNetwork Interfaces:")
